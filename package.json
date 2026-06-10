@@ -9,17 +9,20 @@
     "build": "astro check && astro build && pagefind --site dist",
     "search:clean": "rimraf public/pagefind",
     "search:index": "npm run build && cpy 'dist/pagefind/**' public/pagefind",
-    "preview": "astro preview",
+    "preview": "pnpm run build && wrangler dev",
     "astro": "astro",
     "lint": "biome check --write ./src",
     "biome:check": "biome check ./src",
     "biome:format": "biome format ./src",
     "biome:summary": "biome check --reporter summary ./src",
     "format": "biome format --write ./src",
-    "check-all": "pnpm astro-check && pnpm biome:check"
+    "check-all": "pnpm astro-check && pnpm biome:check",
+    "deploy": "pnpm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
+    "@astrojs/cloudflare": "12",
     "@astrojs/mdx": "^4.3.12",
     "@astrojs/rss": "^4.0.14",
     "@astrojs/sitemap": "^3.6.0",
@@ -80,6 +83,7 @@
     "shiki": "^1.29.2",
     "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.99.0"
   }
 }
